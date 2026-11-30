@@ -1,0 +1,45 @@
+[project]
+name = "recall-api"
+version = "2.0.0"
+description = "Recall: source-grounded research workspace API"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.32",
+  "sqlalchemy>=2.0.36",
+  "psycopg[binary]>=3.2",
+  "pgvector>=0.3.6",
+  "alembic>=1.14",
+  "pydantic-settings>=2.6",
+  "email-validator>=2.2",
+  "python-multipart>=0.0.18",
+  "argon2-cffi>=23.1",
+  "pyjwt>=2.10",
+  "pypdf>=5.1",
+  "python-docx>=1.1",
+  "fastembed>=0.4",
+  "anthropic>=0.75",
+  # onnxruntime stopped shipping Intel-mac wheels after 1.19
+  "onnxruntime<1.20; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.3", "httpx>=0.28", "ruff>=0.8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["eval: retrieval quality evals (download the embedding model)"]
+addopts = "-m 'not eval'"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["S101", "B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+"migrations/*" = ["E501"]
